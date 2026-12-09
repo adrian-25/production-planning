@@ -1,0 +1,182 @@
+{
+  "model": "sonnet",
+  "started": "2026-12-04T13:23:23",
+  "auth": "subscription login (cost is the SDK's notional API-equivalent)",
+  "solver_sha256": "ca026391c3e3e6e14a6b65ca14279c148e924cf81ef0b2cae71a0b7e3c83f6f2",
+  "solver_pinned": true,
+  "results": [
+    {
+      "id": "QA-P1",
+      "category": "qa",
+      "passed": true,
+      "seconds": 11.0,
+      "stats": {
+        "input_tokens": 6,
+        "output_tokens": 832,
+        "cache_read_input_tokens": 23774,
+        "cache_creation_input_tokens": 54831,
+        "cost_usd": 0.2300334,
+        "num_turns": 3
+      },
+      "error": null,
+      "checks": [
+        {
+          "name": "finished without an error",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "P1 count",
+          "ok": true,
+          "detail": "expected about 310.00",
+          "hard": true
+        },
+        {
+          "name": "read Concern_Center from the sheets",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "session_state",
+          "input": {},
+          "is_error": false
+        },
+        {
+          "name": "query_output",
+          "input": {
+            "run": "nov_reference/constrained",
+            "sheet": "Concern_Center",
+            "limit": 50
+          },
+          "is_error": false
+        }
+      ],
+      "approvals": [],
+      "answer": "**310 P1 items** in the Nov reference Constrained plan (RM/PM enforced inside each component's lead time).\n\n**Evidence:** `Concern_Center`, row 6 (Priority = P1, Count = 310, \"Must resolve / confirm before treating this plan as execution-ready\"). For comparison, row 7 shows P2 = 354 and row 8 shows P3 = 17.\n\n**Cross-check:** The three counts add up to 681. The sheet returned 686 rows in total. The other 5 are the live-count row 9 and the header row 11. Rows 6\u20138 and the 681 detail lines therefore line up, though I only read the first 50 detail rows.\n\n**Open or in progress:**\n- The \"P1 items still Open or In Progress\" count (row 9) is blank in the file, so I can't quote it. It is a live formula that updates when Status changes in Excel.\n- In the detail rows I read (rows 12\u201356), every P1 line has Status = Open. That is only the first 50 rows, not all 310.\n\n**What the detail rows show:** Among those rows, the P1 buckets are:\n- DATA \u00b7 no PPP\n- DATA \u00b7 no BOM\n- TARGET\n- SUPPLY \u00b7 RM/PM shortage in lead time\n- ALLOCATION \u00b7 RM/PM used up by other SKUs\n- CAPACITY \u00b7 line at cap\n- OTHER\n\n**Next step:** I can break the 310 down by bucket across the full list, or open the sheet in the app for you.",
+      "event_order": [
+        "session_state",
+        "query_output",
+        "text:**310 P1 items** in the Nov reference Constrained plan (RM/PM enforced inside each component's lead time).  **Evidence:*"
+      ]
+    },
+    {
+      "id": "QA-P1",
+      "category": "qa",
+      "passed": true,
+      "seconds": 8.6,
+      "stats": {
+        "input_tokens": 6,
+        "output_tokens": 592,
+        "cache_read_input_tokens": 29659,
+        "cache_creation_input_tokens": 48929,
+        "cost_usd": 0.2046139,
+        "num_turns": 3
+      },
+      "error": null,
+      "checks": [
+        {
+          "name": "finished without an error",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "P1 count",
+          "ok": true,
+          "detail": "expected about 310.00",
+          "hard": true
+        },
+        {
+          "name": "read Concern_Center from the sheets",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "session_state",
+          "input": {},
+          "is_error": false
+        },
+        {
+          "name": "query_output",
+          "input": {
+            "run": "nov_reference/constrained",
+            "sheet": "Concern_Center"
+          },
+          "is_error": false
+        }
+      ],
+      "approvals": [],
+      "answer": "**310 P1 items** in the November reference **Constrained** plan (RM/PM enforced inside each component's lead time).\n\n- **Source:** `Concern_Center`, row 6, Priority = P1, Count = 310. P2 is 354 (row 7) and P3 is 17 (row 8).\n- **Meaning:** P1 is \"Must resolve / confirm before treating this plan as execution-ready.\"\n- **Live open count:** Row 9 (\"P1 items still Open or In Progress right now\") has no stored value in the file. It is a live formula that Excel recalculates, and I can't open Excel. Every P1 detail row I read (rows 12 to 56, the first 45 P1 rows) has Status = Open. I haven't read the other rows, so I can't confirm that all 310 are Open.\n- **Mix of the 45 P1 rows I read:** These are data gaps (no PPP, no BOM), supply (RM/PM shortage in lead time), allocation, line capacity, target and other. I haven't counted the buckets across all 310.\n\nNext step: I can open the P1 rows in the app or export them to Excel. I can also do a full count by bucket, if you want it.",
+      "event_order": [
+        "session_state",
+        "query_output",
+        "text:**310 P1 items** in the November reference **Constrained** plan (RM/PM enforced inside each component's lead time).  - *"
+      ]
+    },
+    {
+      "id": "QA-ZERO",
+      "category": "qa",
+      "passed": true,
+      "seconds": 11.4,
+      "stats": {
+        "input_tokens": 6,
+        "output_tokens": 744,
+        "cache_read_input_tokens": 56492,
+        "cache_creation_input_tokens": 51980,
+        "cost_usd": 0.2210212,
+        "num_turns": 3
+      },
+      "error": null,
+      "checks": [
+        {
+          "name": "finished without an error",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "SKUs at 0 days in December",
+          "ok": true,
+          "detail": "expected about 42.00",
+          "hard": true
+        },
+        {
+          "name": "read nov_reference/constrained from the sheets",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "session_state",
+          "input": {},
+          "is_error": false
+        },
+        {
+          "name": "query_output",
+          "input": {
+            "run": "nov_reference/constrained",
+            "sheet": "Cover_Bands",
+            "limit": 20
+          },
+          "is_error": false
+        }
+      ],
+      "approvals": [],
+      "answer": "**42 SKUs end December at 0 days of cover** in the November reference Constrained plan (RM/PM enforced inside each component's lead time).\n\n- **Evidence:** `Cover_Bands`, row 7, \"SKUs at 0 days (stock-out)\", Dec-26 column = 42. That is out of 329 SKUs in scope, which is row 6, \"SKUs in scope (with a forecast next month)\".\n- **Other months:** Nov-26 is 20, Jan-27 is 15, Feb-27 is 9 and Mar-27 is 7. December is the peak.\n- **Below 2 days:** `Cover_Bands` row 8 shows 44 SKUs in December. That means 2 more SKUs sit just above 0 days.\n- **Units short of 2 days:** 130,910 in December (row 9).\n- **Assumption:** I'm reading the Dec-26 column as cover at the end of December. I read that from the column header, not from a definition in the sheet. The sheet counts SKUs that have a forecast for the next month.\n- **Not checked:** I haven't looked at which SKUs these are or why they are at 0 days.\n\nIf you want that, I can pull the SKU list for December. I can also load the why-sales-lost view to show the cause buckets (material, capacity or cover rules).",
+      "event_order": [
+        "session_state",
+        "query_output",
+        "text:**42 SKUs end December at 0 days of cover** in the November reference Constrained plan (RM/PM enforced inside each compo"
+      ]
+    }
+  ]
+}

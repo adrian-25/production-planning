@@ -1,0 +1,17 @@
+.git
+.venv
+.claude/settings*.json
+runs
+scratch
+baseline
+evals/results
+config/dev_users.json
+**/__pycache__
+**/*.pyc
+.coverage
+web/node_modules
+web/dist
+web/coverage
+web/e2e-results
+**/.env
+**/.env.*

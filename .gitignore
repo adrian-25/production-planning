@@ -1,0 +1,19 @@
+# MOZ/RSA planner
+.venv/
+__pycache__/
+*.pyc
+runs/
+scratch/
+baseline/
+config/dev_users.json
+web/node_modules/
+web/dist/
+web/coverage/
+.coverage
+
+web/e2e-results/
+web/playwright-report/
+
+# company data: not pushed to GitHub
+fixtures/**/*.xlsx
+evals/results/history.csv

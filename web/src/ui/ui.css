@@ -1,0 +1,83 @@
+/* Styles for the temporary UI adapter. Colours, fonts and spacing come only from the tokens in ../theme.css. */
+
+/* ---------- buttons ---------- */
+.x-button-wrap { display: inline-flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); max-width: 100%; }
+.x-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 44px; padding: 0 var(--space-4); border: 2px solid var(--color-primary); border-radius: var(--radius);
+  font-family: var(--font-body); font-weight: 400; font-size: 1rem; line-height: 1.2; text-decoration: none; cursor: pointer;
+  background: var(--color-primary); color: var(--color-white);
+}
+.x-button--secondary { background: var(--color-white); color: var(--color-primary); }
+.x-button--ghost { background: transparent; color: var(--color-primary); border-color: transparent; text-decoration: underline; }
+.x-button:hover:not(:disabled) { background: var(--color-tertiary); border-color: var(--color-tertiary); color: var(--color-white); }
+.x-button--ghost:hover:not(:disabled) { background: var(--color-grey-3); border-color: var(--color-grey-3); color: var(--color-primary); }
+.x-button:disabled { background: var(--color-grey-3); border-color: var(--color-grey-2); color: var(--color-tertiary); cursor: not-allowed; }
+.x-button-reason { font-size: 0.875rem; color: var(--color-tertiary); max-width: 32ch; }
+
+/* ---------- fields ---------- */
+.x-field { display: flex; flex-direction: column; gap: var(--space-1); margin-bottom: var(--space-4); min-width: 0; }
+.x-field label { font-family: var(--font-title); font-weight: 400; font-size: 0.9375rem; }
+.x-field--checkbox { flex-direction: row; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.x-field--checkbox input { width: 22px; height: 22px; accent-color: var(--color-primary); }
+.x-field--checkbox label { font-family: var(--font-body); font-size: 1rem; }
+.x-input {
+  min-height: 44px; padding: var(--space-2) var(--space-3); border: 2px solid var(--color-secondary); border-radius: var(--radius);
+  background: var(--color-white); color: var(--color-primary); max-width: 100%; box-sizing: border-box; width: 100%;
+}
+.x-field--checkbox .x-input { min-height: 0; width: 22px; }
+textarea.x-input { min-height: 88px; resize: vertical; line-height: 1.4; }
+.x-input[aria-invalid="true"] { border-color: var(--status-danger-fg); }
+.x-field__hint { font-size: 0.875rem; color: var(--color-tertiary); }
+.x-field__error { font-size: 0.875rem; color: var(--status-danger-fg); }
+
+/* ---------- table ---------- */
+.x-table-scroll { overflow-x: auto; max-width: 100%; border: 1px solid var(--color-grey-2); border-radius: var(--radius); }
+.x-table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
+.x-table__caption { text-align: left; padding: var(--space-2) var(--space-3); font-family: var(--font-title); background: var(--color-grey-3); caption-side: top; }
+.x-table th { background: var(--color-primary); color: var(--color-white); text-align: left; padding: var(--space-2) var(--space-3); white-space: nowrap; }
+.x-table td { padding: var(--space-2) var(--space-3); border-top: 1px solid var(--color-grey-2); vertical-align: top; text-align: left; }
+.x-table--dense th, .x-table--dense td { padding: var(--space-1) var(--space-2); }
+.x-table .x-table__right { text-align: right; font-variant-numeric: tabular-nums; }
+.x-table__empty { color: var(--color-tertiary); }
+
+/* ---------- card ---------- */
+.x-card { border: 1px solid var(--color-grey-2); border-radius: var(--radius); background: var(--color-white); margin-bottom: var(--space-5); }
+.x-card__header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-grey-2); background: var(--color-grey-3); }
+.x-card__title { margin: 0; font-size: 1.125rem; }
+.x-card__body { padding: var(--space-4); min-width: 0; }
+
+/* ---------- dialog ---------- */
+.x-dialog__backdrop { position: fixed; inset: 0; background: var(--overlay); display: flex; align-items: center; justify-content: center; padding: var(--space-4); z-index: 100; }
+.x-dialog { background: var(--color-white); border: 2px solid var(--color-primary); border-radius: var(--radius); width: min(560px, 100%); max-height: 90vh; overflow: auto; padding: var(--space-5); box-sizing: border-box; }
+.x-dialog__title { font-size: 1.375rem; margin-bottom: var(--space-3); }
+.x-dialog__footer { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: flex-end; margin-top: var(--space-4); }
+
+/* ---------- tabs ---------- */
+.x-tabs__list { display: flex; flex-wrap: wrap; gap: var(--space-1); border-bottom: 2px solid var(--color-primary); }
+.x-tabs__tab { min-height: 44px; padding: 0 var(--space-4); border: 2px solid transparent; border-bottom: 0; background: var(--color-grey-3); color: var(--color-primary); font-family: var(--font-body); cursor: pointer; border-radius: var(--radius) var(--radius) 0 0; }
+.x-tabs__tab[aria-selected="true"] { background: var(--color-primary); color: var(--color-white); }
+.x-tabs__panel { padding: var(--space-4) 0; }
+
+/* ---------- toast ---------- */
+.x-toasts { position: fixed; right: var(--space-4); bottom: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); z-index: 200; max-width: min(420px, calc(100vw - 32px)); }
+.x-toast { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius); background: var(--color-primary); color: var(--color-white); border: 2px solid var(--color-white); box-shadow: var(--shadow); }
+.x-toast--error { background: var(--color-white); color: var(--status-danger-fg); border-color: var(--status-danger-fg); }
+.x-toast__message { flex: 1; overflow-wrap: anywhere; }
+.x-toast__close { background: transparent; color: inherit; border: 0; font-size: 1.5rem; line-height: 1; cursor: pointer; min-width: 32px; min-height: 32px; }
+
+/* ---------- badge ---------- */
+.x-badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: 2px var(--space-2); border-radius: 999px; font-size: 0.8125rem; line-height: 1.4; border: 1px solid var(--color-secondary); background: var(--color-grey-3); color: var(--color-primary); white-space: nowrap; }
+.x-badge--success { background: var(--status-success-bg); color: var(--status-success-fg); border-color: var(--status-success-fg); }
+.x-badge--warning { background: var(--status-warning-bg); color: var(--status-warning-fg); border-color: var(--status-warning-fg); }
+.x-badge--danger { background: var(--status-danger-bg); color: var(--status-danger-fg); border-color: var(--status-danger-fg); }
+
+/* ---------- spinner ---------- */
+.x-spinner { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); color: var(--color-tertiary); }
+.x-spinner__dot { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--color-grey-2); border-top-color: var(--color-primary); animation: x-spin 0.9s linear infinite; flex: none; }
+@keyframes x-spin { to { transform: rotate(360deg); } }
+
+/* ---------- page title ---------- */
+.x-page-title { margin-bottom: var(--space-5); }
+.x-page-title__h1 { font-size: clamp(1.5rem, 4vw, 2.25rem); line-height: 1.2; margin: 0 0 var(--space-2); }
+.x-page-title__sub { margin: 0; color: var(--color-tertiary); font-size: 1.125rem; }

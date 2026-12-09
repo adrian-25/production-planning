@@ -1,0 +1,19 @@
+{
+  "_doc": "Planner-owned input cells the assistant may change. Anything not listed here is refused. 'key' columns identify the row, 'columns' are the editable columns (exact name or regex, matched on the whole header). BOM, Input_Checks, Read_Me, MP_Capacity, Plant_Capacity (superseded) and all PSI-derived master data are NOT editable by the assistant. Yellow fill (FFFFF2CC) marks the planner-owned cells in the real workbooks, but it covers only part of what the what-if skills need (demand, opening stock, receipts, PPP and minimums are not yellow), so the allowlist stays wider. Every proposed cell is tagged YELLOW, NOT YELLOW or 'yellow not marked in this workbook' (some fixtures have no fills), and a change set with any NOT YELLOW cell can only be applied after the approver acknowledges it. Proposed by the engineer on 3 Dec 2026 and extended on 4 Dec 2026; to be confirmed by the planner.",
+  "rules": [
+    {"sheet": "Demand_Forecast",      "key": ["SAP_Code", "Country"],            "columns": ["regex:[A-Z][a-z]{2} [0-9]{4}"], "numeric": true,  "what_if": "demand"},
+    {"sheet": "Opening_Inventory_FG", "key": ["SAP_Code", "Country"],            "columns": ["regex:Opening_Qty_.*"],          "numeric": true,  "what_if": "demand"},
+    {"sheet": "Material_Master",      "key": ["Component"],                      "columns": ["Lead_Time_Days", "regex:Opening_Stock_.*", "regex:Receipts_[A-Z][a-z]{2}"], "numeric": true, "what_if": "material"},
+    {"sheet": "Plant_PPP",            "key": ["Plant", "Category", "Product_Name"], "columns": ["regex:PPP_[A-Z][a-z]{2}"],     "numeric": true,  "what_if": "capacity"},
+    {"sheet": "Plant_Manpower",       "key": ["Plant"],                          "columns": ["Total_Manpower", "Max_Additional_MP", "Add_MP_Weight", "Additional_MP_At_Start"], "numeric": true, "what_if": "capacity"},
+    {"sheet": "Production_Minimums",  "key": ["Category"],                       "columns": ["Min_Monthly_Production_EA"],      "numeric": true,  "what_if": "capacity"},
+    {"sheet": "Overtime",             "key": ["Plant"],                          "columns": ["Overtime_Allowed", "Normal_Hours_per_Day", "Max_OT_Hours_per_Day", "regex:OT_Max_[A-Z][a-z]{2}"], "numeric": false, "what_if": "capacity"},
+    {"sheet": "Line_Types",           "key": ["Line_Type"],                      "columns": ["Machines_per_Line", "Lines_BML", "Lines_BEIRA", "Lines_NAMPULA", "Hours_per_Day"], "numeric": true, "what_if": "capacity"},
+    {"sheet": "Line_Capacity",        "key": ["Category", "Product_Name"],       "columns": ["Units_per_Machine_per_Hour_BML", "Units_per_Machine_per_Hour_WML"], "numeric": true, "what_if": "capacity"},
+    {"sheet": "Plan_Policy",          "key": ["Parameter"],                      "columns": ["Value"],                          "numeric": false, "what_if": "cover"},
+    {"sheet": "Material_Policy",      "key": ["Parameter"],                      "columns": ["Value"],                          "numeric": false, "what_if": "material", "key_values": ["Plan_Start_Date", "Frozen_Month_Rule", "REVIEW_Component_Treatment"]},
+    {"sheet": "SKU_Master",           "key": ["SAP_Code", "Country"],            "columns": ["BML", "BEIRA", "NAMPULA"],        "numeric": false, "what_if": "cover", "allowed_values": ["YES", "NO"]}
+  ],
+  "allowed_sources": ["user_stated", "psi", "planner_decision"],
+  "refused_sources": ["model_estimate", "guess", "assumption_by_assistant"]
+}

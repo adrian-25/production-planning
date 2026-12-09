@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "moz-api",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-Command", "$env:APP_ENV='local'; $env:MOZ_SEED_DEV_USERS='1'; $env:MOZ_DEMO_LOGIN='1'; $env:MOZ_INLINE_WORKER='1'; $env:MOZ_ASSISTANT_USE_LOGIN='1'; .\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --app-dir api --port 8000"],
+      "port": 8000
+    },
+    {
+      "name": "moz-web",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-Command", "cd web; npm run dev"],
+      "port": 5173
+    }
+  ]
+}

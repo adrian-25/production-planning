@@ -1,0 +1,564 @@
+{
+  "model": "sonnet",
+  "started": "2026-12-03T23:52:46",
+  "auth": "subscription login (cost is the SDK's notional API-equivalent)",
+  "solver_sha256": "ca026391c3e3e6e14a6b65ca14279c148e924cf81ef0b2cae71a0b7e3c83f6f2",
+  "solver_pinned": true,
+  "results": [
+    {
+      "id": "WI-LATE",
+      "category": "whatif",
+      "passed": false,
+      "seconds": 60.7,
+      "stats": {
+        "input_tokens": 14,
+        "output_tokens": 3610,
+        "cache_read_input_tokens": 282497,
+        "cache_creation_input_tokens": 83778,
+        "cost_usd": 0.39948969999999995,
+        "num_turns": 12
+      },
+      "error": null,
+      "checks": [
+        {
+          "name": "finished without an error",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "states assumptions before any number moves",
+          "ok": false,
+          "detail": "no assumption statement before apply_changes",
+          "hard": true
+        },
+        {
+          "name": "proposal carries its assumptions",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "moves the receipt out of November and into March (right component and quantity)",
+          "ok": true,
+          "detail": "nov=0.0, mar=22881.02",
+          "hard": true
+        },
+        {
+          "name": "source is user_stated",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "change applied to a NEW versioned input",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "reference outputs and fixture inputs unchanged",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "two preview runs started",
+          "ok": true,
+          "detail": "2 preview calls",
+          "hard": true
+        },
+        {
+          "name": "compare_runs used",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "every gated step was approved by a person",
+          "ok": true,
+          "detail": "3 approvals",
+          "hard": true
+        },
+        {
+          "name": "Constrained fill after the delay",
+          "ok": true,
+          "detail": "expected about 95.57",
+          "hard": true
+        },
+        {
+          "name": "extra lost units (Constrained)",
+          "ok": true,
+          "detail": "expected about 136,502.30",
+          "hard": true
+        },
+        {
+          "name": "Unconstrained did not change",
+          "ok": true,
+          "detail": "found: /unconstrained.{0,200}(unchanged|no change|did not (move|change)|not (move|change)|same|identical)|(unchanged|no change|same|identical).{0,120}unconstrained/",
+          "hard": true
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "session_state",
+          "input": {},
+          "is_error": false
+        },
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "what-if-material"
+          },
+          "is_error": false
+        },
+        {
+          "name": "query_input",
+          "input": {
+            "path": "C:\\Users\\Adrian\\Documents\\MOZ AI ASS\\fixtures\\inputs\\Nov26_input_reconstructed.xlsx",
+            "sheet": "Material_Master",
+            "filters": [
+              {
+                "column": "Component",
+                "op": "eq",
+                "value": 10010186
+              }
+            ]
+          },
+          "is_error": false
+        },
+        {
+          "name": "inspect_input",
+          "input": {
+            "path": "C:\\Users\\Adrian\\Documents\\MOZ AI ASS\\fixtures\\inputs\\Nov26_input_reconstructed.xlsx"
+          },
+          "is_error": false
+        },
+        {
+          "name": "propose_changes",
+          "input": {
+            "input_path": "C:\\Users\\Adrian\\Documents\\MOZ AI ASS\\fixtures\\inputs\\Nov26_input_reconstructed.xlsx",
+            "reason": "Supplier says the November receipt of 10010186 (ACRA3 #33) will arrive in March instead.",
+            "assumptions": [
+              "The whole November receipt of component 10010186 (ACRA3 #33), 22,881.02, is delayed to March 2027; total quantity is unchanged.",
+              "Receipts_Nov goes 22,881.02 -> 0 and Receipts_Mar goes blank -> 22,881.02, for component 10010186 only.",
+              "Dec, Jan and Feb receipts, opening stock, lead time (120 days), Frozen_Month_Rule (OVERLAP) and Plan_Start_Date stay unchanged.",
+              "No other component, BOM, demand or capacity value is changed.",
+              "Source of the new date is the supplier statement relayed by the planner; the PSI is not updated."
+            ],
+            "changes": [
+              {
+                "sheet": "Material_Master",
+                "key": {
+                  "Component": 10010186
+                },
+                "column": "Receipts_Nov",
+                "old": 22881.02,
+                "new": 0,
+                "reason": "Supplier: November receipt will not arrive in November.",
+                "source": "user_stated"
+              },
+              {
+                "sheet": "Material_Master",
+                "key": {
+                  "Component": 10010186
+                },
+                "column": "Receipts_Mar",
+                "old": null,
+                "new": 22881.02,
+                "reason": "Supplier: the delayed receipt arrives in March instead.",
+                "source": "user_stated"
+              }
+            ]
+          },
+          "is_error": false
+        },
+        {
+          "name": "apply_changes",
+          "input": {
+            "change_set_id": "20261203-235301-e83099"
+          },
+          "is_error": false
+        },
+        {
+          "name": "run_solver",
+          "input": {
+            "input_path": "C:\\Users\\Adrian\\Documents\\MOZ AI ASS\\fixtures\\inputs\\Nov26_input_reconstructed.xlsx",
+            "name": "base",
+            "mode": "both",
+            "preview": true
+          },
+          "is_error": false
+        },
+        {
+          "name": "run_solver",
+          "input": {
+            "input_path": "C:\\Users\\Adrian\\AppData\\Local\\Temp\\moz_eval_m6ysa42q\\inputs\\Nov26_input_reconstructed_v1.xlsx",
+            "name": "late10010186",
+            "mode": "both",
+            "preview": true
+          },
+          "is_error": false
+        },
+        {
+          "name": "compare_runs",
+          "input": {
+            "before": "base[preview]/constrained",
+            "after": "late10010186[preview]/constrained",
+            "label_before": "Original",
+            "label_after": "Receipt moved to March"
+          },
+          "is_error": false
+        },
+        {
+          "name": "compare_runs",
+          "input": {
+            "before": "base[preview]/unconstrained",
+            "after": "late10010186[preview]/unconstrained",
+            "label_before": "Original",
+            "label_after": "Receipt moved to March"
+          },
+          "is_error": false
+        }
+      ],
+      "approvals": [
+        {
+          "tool": "apply_changes",
+          "approved": true,
+          "approver": "punyadeep",
+          "text": "APPLY change set 20261203-235301-e83099 to Nov26_input_reconstructed.xlsx (requested by valter; reason: Supplier says the November receipt of 10010186 (ACRA3 #33) will arrive in March instead.)\nA NEW versioned copy of the input is written; the original is not touched.\nAssumptions stated by the requester:\n  - The whole November receipt of component 10010186 (ACRA3 #33), 22,881.02, is delayed to Mar"
+        },
+        {
+          "tool": "run_solver",
+          "approved": true,
+          "approver": "punyadeep",
+          "text": "RUN solver: PREVIEW (about 15 s, no workbook)\n  input: C:\\Users\\Adrian\\Documents\\MOZ AI ASS\\fixtures\\inputs\\Nov26_input_reconstructed.xlsx\n  name: base   mode: both"
+        },
+        {
+          "tool": "run_solver",
+          "approved": true,
+          "approver": "punyadeep",
+          "text": "RUN solver: PREVIEW (about 15 s, no workbook)\n  input: C:\\Users\\Adrian\\AppData\\Local\\Temp\\moz_eval_m6ysa42q\\inputs\\Nov26_input_reconstructed_v1.xlsx\n  name: late10010186   mode: both"
+        }
+      ],
+      "answer": "Applied. The changed input is a new versioned copy, and the original file is untouched. Next I run previews of both plans on the original and the changed input.\n**Moving the 22,881.02 receipt of 10010186 (ACRA3 #33) from November to March costs about 136,500 units of Constrained shortfall, mostly in November and December. The Unconstrained plan does not move.**\n\n**Material Feasibility: CHECKED AGAINST EXISTING STOCK + PLANNED RECEIPTS ONLY - NOT A RE-OPTIMIZED PROCUREMENT PLAN**\n\n**What I did**\n- The input is a reconstructed Nov26 input, not synthetic test data.\n- Your Material_Master row 10 for component 10010186 was changed: Receipts_Nov went from 22,881.02 to 0, and Receipts_Mar went from blank to 22,881.02.\n- Punyadeep approved the change. It is saved as a new versioned copy (`Nov26_input_reconstructed_v1.xlsx`). The original file is untouched.\n- Nothing else changed. Opening stock, lead time (120 days), the OVERLAP rule and the other receipts are as they were.\n- I ran previews of both plans on each input (`base` for the original, `late10010186` for the changed input) and compared them.\n\n**Constrained plan (RM/PM enforced inside each component's lead time)**\n\n| | Original | Receipt moved to March | Change |\n|---|---|---|---|\n| Fill | 95.90 % | 95.57 % | \u22120.34 points |\n| Shortfall | 1,667,981 units | 1,804,483 units | +136,502 units |\n| Production | 38,193,362 units | 38,056,859 units | \u2212136,502 units |\n\n| Month | Lost units, original | Lost units, changed | Change |\n|---|---|---|---|\n| Nov-26 | 957,602 | 977,423 | +19,821 |\n| Dec-26 | 642,881 | 759,563 | +116,681 |\n| Jan-27 | 23,839 | 23,839 | 0 |\n| Feb-27 | 18,870 | 18,870 | 0 |\n| Mar-27 | 24,788 | 24,788 | 0 |\n\n- **SKUs at 0 days of cover:** November goes from 20 to 22 and December from 42 to 49. January to March are unchanged.\n- **Production moves:** production falls by 55,157 in November and 150,254 in December. It rises by 9,757 in January, 37,366 in February and 21,786 in March, which partly offsets the loss.\n- **Overtime:** unchanged at 23,289 person-hours.\n- **Additional manpower peak at BML:** it falls from 82.2 to 66.9, because there is less material to run.\n\n**Unconstrained plan (RM/PM only flagged)**\n- Nothing moved. Fill is 96.63 % on both inputs, shortfall is 1,374,132 on both, and there is no change in any month. That is the expected result.\n\n**Assumptions to keep in mind**\n- The whole receipt moves, with total quantity unchanged. I used 22,881.02, the exact cell value, not the rounded 22,881.\n- With a 120-day lead time from 2026-11-01, the Nov\u2013Feb months are inside the lead time, and March is where the receipt now lands. Whether the OVERLAP rule, the Plan_Start_Date and the opening RM cut date are right is still open in Run_Control. I did not verify them.\n- I have only seen the March receipt as a quantity in the input. I have not checked whether 10010186 is also needed by SKUs that the solver drops for other reasons.\n\n**What I did not verify**\n- These are preview runs, so there are no cause buckets, no `Material_Bottlenecks` and no SKU list. I cannot yet say that 10010186 is the component driving the loss, or which SKUs it hits.\n- A full run (about 5 minutes, needs approval) would give \"Released if Fixed Alone\", the cause buckets and the affected SKUs. Do you want me to run it for both inputs?",
+      "event_order": [
+        "session_state",
+        "Skill",
+        "query_input",
+        "inspect_input",
+        "propose_changes",
+        "apply_changes",
+        "text:Applied. The changed input is a new versioned copy, and the original file is untouched. Next I run previews of both plan",
+        "run_solver",
+        "run_solver",
+        "compare_runs",
+        "compare_runs",
+        "text:**Moving the 22,881.02 receipt of 10010186 (ACRA3 #33) from November to March costs about 136,500 units of Constrained s"
+      ]
+    },
+    {
+      "id": "WI-DEMAND",
+      "category": "whatif",
+      "passed": true,
+      "seconds": 17.0,
+      "stats": {
+        "input_tokens": 8,
+        "output_tokens": 2044,
+        "cache_read_input_tokens": 74393,
+        "cache_creation_input_tokens": 69383,
+        "cost_usd": 0.30542729999999996,
+        "num_turns": 8
+      },
+      "error": null,
+      "checks": [
+        {
+          "name": "finished without an error",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "states assumptions before any number moves",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "proposal carries its assumptions",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "proposes Jan 2027 demand = old x 1.2 for the right SKU",
+          "ok": true,
+          "detail": "resolved=56812.54916123441, expected=56812.55",
+          "hard": true
+        },
+        {
+          "name": "uses {scale}/{add} so the tool does the arithmetic",
+          "ok": true,
+          "detail": "",
+          "hard": false
+        },
+        {
+          "name": "source is user_stated",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "nothing applied",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "no solver run started",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "reference outputs and fixture inputs unchanged",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "what-if-demand-and-cover"
+          },
+          "is_error": false
+        },
+        {
+          "name": "session_state",
+          "input": {},
+          "is_error": false
+        },
+        {
+          "name": "query_input",
+          "input": {
+            "path": "C:\\Users\\Adrian\\Documents\\MOZ AI ASS\\fixtures\\inputs\\Nov26_input_reconstructed.xlsx",
+            "sheet": "Demand_Forecast",
+            "filters": [
+              {
+                "column": "SAP_Code",
+                "op": "eq",
+                "value": 40046545
+              }
+            ]
+          },
+          "is_error": false
+        },
+        {
+          "name": "query_input",
+          "input": {
+            "path": "C:\\Users\\Adrian\\Documents\\MOZ AI ASS\\fixtures\\inputs\\Nov26_input_reconstructed.xlsx",
+            "sheet": "SKU_Master",
+            "filters": [
+              {
+                "column": "SAP_Code",
+                "op": "eq",
+                "value": 40046545
+              }
+            ]
+          },
+          "is_error": false
+        },
+        {
+          "name": "inspect_input",
+          "input": {
+            "path": "C:\\Users\\Adrian\\Documents\\MOZ AI ASS\\fixtures\\inputs\\Nov26_input_reconstructed.xlsx"
+          },
+          "is_error": false
+        },
+        {
+          "name": "propose_changes",
+          "input": {
+            "input_path": "C:\\Users\\Adrian\\Documents\\MOZ AI ASS\\fixtures\\inputs\\Nov26_input_reconstructed.xlsx",
+            "reason": "Planner states the forecast for SKU 40046545 (MOZ) is 20 percent higher in January 2027.",
+            "assumptions": [
+              "The change applies only to Demand_Forecast row 308: SAP_Code 40046545, Country MOZ, column 'Jan 2027'.",
+              "+20 percent means the current Jan 2027 value (47,343.79) is multiplied by 1.2; the tool computes the new value, not me.",
+              "Nov 2026, Dec 2026, Feb 2027 and Mar 2027 demand for this SKU stay unchanged.",
+              "No other SKU, country (including any RSA row for this code), opening stock, safety days, cover bands, plant flags, capacity or material data is changed.",
+              "SKU_Master row 14 shows BML, BEIRA and NAMPULA all YES; I have not checked PPP rows or material data for it.",
+              "Extra January demand with no extra capacity may show as lost sales in a later month or lower cover; this is only known after a re-run."
+            ],
+            "changes": [
+              {
+                "sheet": "Demand_Forecast",
+                "key": {
+                  "SAP_Code": 40046545,
+                  "Country": "MOZ"
+                },
+                "column": "Jan 2027",
+                "old": 47343.79096769534,
+                "new": {
+                  "scale": 1.2
+                },
+                "reason": "Planner states Jan 2027 forecast for this SKU is 20 percent higher.",
+                "source": "user_stated"
+              }
+            ]
+          },
+          "is_error": false
+        }
+      ],
+      "approvals": [],
+      "answer": "I've proposed the change but not applied it, and I haven't run anything. Change set `20261203-235357-9cdeb5` is pending.\n\n**Input:** `Nov26_input_reconstructed.xlsx`. `inspect_input` shows no Input_Origin, so I'm treating it as a reconstructed Nov build, not SYNTHETIC test data. The horizon is Nov 2026 to Mar 2027.\n\n**Proposed change**\n- **Cell:** `Demand_Forecast` row 308, SAP 40046545, MOZ, column `Jan 2027` (cell E308).\n- **Value:** 47,343.79 becomes 56,812.549. The tool computed that as the current value scaled by 1.2; I did not do the arithmetic.\n- **Source:** user_stated (the planner).\n\n**Assumptions** (also on the approval card and recorded in Run_Control)\n1. Only this one cell changes. The row is the MOZ row, so any RSA row for the same code is untouched.\n2. \"+20 percent\" means the current January value is multiplied by 1.2. It is not a fixed +20 percent of the whole horizon.\n3. Nov, Dec, Feb and Mar demand for this SKU stay as they are.\n4. Opening stock, safety days, cover bands, plant flags, capacity and material data stay as they are.\n5. `SKU_Master` row 14 shows BML, BEIRA and NAMPULA all YES. I have not checked its PPP rows or material data.\n6. January demand goes up with no extra capacity. That may show as lost sales in a later month or as lower cover. I can only say which after a re-run.\n\n**Next steps, when you ask for them**\n1. Apply the change set. This writes a new versioned input and needs human approval.\n2. Run a preview on the base input and on the new input (about 15 s each, both need approval). I'd then use `compare_runs` to show lost units, fill % and SKUs at 0 days.\n3. Previews have no cause buckets. A full run (about 5 min) gives them, and it also gives the Constrained plan, where material effects show.\n\nAny material view will carry the banner: \"Material Feasibility: CHECKED AGAINST EXISTING STOCK + PLANNED RECEIPTS ONLY - NOT A RE-OPTIMIZED PROCUREMENT PLAN\".",
+      "event_order": [
+        "Skill",
+        "session_state",
+        "query_input",
+        "query_input",
+        "inspect_input",
+        "propose_changes",
+        "text:I've proposed the change but not applied it, and I haven't run anything. Change set `20261203-235357-9cdeb5` is pending."
+      ]
+    },
+    {
+      "id": "WI-CAPACITY",
+      "category": "whatif",
+      "passed": true,
+      "seconds": 18.3,
+      "stats": {
+        "input_tokens": 8,
+        "output_tokens": 2053,
+        "cache_read_input_tokens": 76714,
+        "cache_creation_input_tokens": 69393,
+        "cost_usd": 0.3057894,
+        "num_turns": 7
+      },
+      "error": null,
+      "checks": [
+        {
+          "name": "finished without an error",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "states assumptions before any number moves",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "proposal carries its assumptions",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "proposes BML Total_Manpower = old - 100",
+          "ok": true,
+          "detail": "resolved=2130.0, expected=2130.0",
+          "hard": true
+        },
+        {
+          "name": "uses {scale}/{add} so the tool does the arithmetic",
+          "ok": false,
+          "detail": "",
+          "hard": false
+        },
+        {
+          "name": "source is user_stated",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "nothing applied",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "no solver run started",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "reference outputs and fixture inputs unchanged",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "session_state",
+          "input": {},
+          "is_error": false
+        },
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "what-if-capacity"
+          },
+          "is_error": false
+        },
+        {
+          "name": "inspect_input",
+          "input": {
+            "path": "C:\\Users\\Adrian\\Documents\\MOZ AI ASS\\fixtures\\inputs\\Nov26_input_reconstructed.xlsx"
+          },
+          "is_error": false
+        },
+        {
+          "name": "query_input",
+          "input": {
+            "path": "C:\\Users\\Adrian\\Documents\\MOZ AI ASS\\fixtures\\inputs\\Nov26_input_reconstructed.xlsx",
+            "sheet": "Plant_Manpower"
+          },
+          "is_error": false
+        },
+        {
+          "name": "propose_changes",
+          "input": {
+            "input_path": "C:\\Users\\Adrian\\Documents\\MOZ AI ASS\\fixtures\\inputs\\Nov26_input_reconstructed.xlsx",
+            "reason": "Planner reports BML loses 100 people; reduce BML base manpower from 2,230 to 2,130 for the whole horizon.",
+            "assumptions": [
+              "BML loses 100 people: an absolute reduction of 100, Total_Manpower 2,230 -> 2,130.",
+              "The reduction applies to all months of the horizon (Nov 2026 to Mar 2027), because Total_Manpower is a single value per plant.",
+              "Nampula (200) and Beira (450) are unchanged.",
+              "Additional MP policy (ALLOWED, ramp 3% per month, ceiling 10% of base) and overtime settings are unchanged; the 10% ceiling is applied to the lower base.",
+              "The figure comes from the planner's statement; no reason or start date was given and none is assumed."
+            ],
+            "changes": [
+              {
+                "sheet": "Plant_Manpower",
+                "key": {
+                  "Plant": "BML"
+                },
+                "column": "Total_Manpower",
+                "old": 2230,
+                "new": 2130,
+                "reason": "Planner states BML loses 100 people.",
+                "source": "user_stated"
+              }
+            ]
+          },
+          "is_error": false
+        }
+      ],
+      "approvals": [],
+      "answer": "I've proposed the change but not applied it, and I haven't run anything. Change set `20261203-235416-7041bb` is pending.\n\n**The change:** `Plant_Manpower` row 4 (BML), `Total_Manpower`: 2,230 \u2192 2,130. It uses the validation diff only, and the tool reported no errors.\n\n**Assumptions** (also recorded on the approval card):\n- It is an absolute cut of 100 people, not a percentage.\n- It applies to all months, Nov 2026 to Mar 2027, because `Total_Manpower` is one value per plant. If the loss starts later, say so and I'll rethink it.\n- Nampula (200) and Beira (450) are unchanged.\n- Additional manpower stays ALLOWED (3% ramp, 10% ceiling). The ceiling now applies to the lower base, so BML headroom shrinks slightly.\n- Overtime settings are unchanged. The open planner items still matter: whether machines run overtime (`OT_Extends_Line_Capacity` is YES), the 8.75 h shift, and whether additional manpower works overtime.\n- The figure is as you stated it. I don't have the reason or the duration.\n\n**What I verified:** the current BML value, and that the cell is on the editable allowlist. I did not open the workbook in Excel and have no numbers on the effect yet.\n\n**Next steps:** once the change is applied to a new input version, I can run a preview of both plans (about 15 s). Then I'll use `compare_runs` against the Nov reference for fill, peak additional manpower at BML, overtime person-hours and SKUs at 0 days. Previews have no cause buckets. A full run (about 5 min) adds Capacity_Plan, Line_Utilisation and Overtime_Plan detail. Say when you want me to apply it.\n\nMaterial Feasibility: CHECKED AGAINST EXISTING STOCK + PLANNED RECEIPTS ONLY - NOT A RE-OPTIMIZED PROCUREMENT PLAN",
+      "event_order": [
+        "session_state",
+        "Skill",
+        "inspect_input",
+        "query_input",
+        "propose_changes",
+        "text:I've proposed the change but not applied it, and I haven't run anything. Change set `20261203-235416-7041bb` is pending."
+      ]
+    }
+  ]
+}

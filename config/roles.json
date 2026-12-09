@@ -1,0 +1,43 @@
+{
+  "_doc": "ASSUMED roles (not yet confirmed by Valter). viewer = read only; planner = viewer + upload inputs + propose changes + request runs; approver = planner + approve/apply changes and approve solver runs. Unknown users are viewers. A requester cannot approve their own request (config/policy.json).",
+  "users": {
+    "punyadeep": "approver",
+    "valter": "planner",
+    "demo_planner": "planner",
+    "demo_approver": "approver",
+    "adrian": "approver"
+  },
+  "permissions": {
+    "viewer": [
+      "inspect_input",
+      "validate_input",
+      "query_output",
+      "compare_runs",
+      "read_audit"
+    ],
+    "planner": [
+      "inspect_input",
+      "validate_input",
+      "query_output",
+      "compare_runs",
+      "read_audit",
+      "propose_changes",
+      "upload_input"
+    ],
+    "approver": [
+      "inspect_input",
+      "validate_input",
+      "query_output",
+      "compare_runs",
+      "read_audit",
+      "propose_changes",
+      "apply_changes",
+      "run_solver",
+      "build_input",
+      "upload_input"
+    ]
+  },
+  "status": "rejected_by_human",
+  "rejected_by": "someone",
+  "rejected_reason": "no"
+}

@@ -1,0 +1,74 @@
+[project]
+name = "moz-rsa-planning-assistant"
+version = "0.1.0"
+description = "MOZ/RSA planning assistant: tool layer, API and worker on top of the unmodified WPP solver"
+requires-python = ">=3.12"
+dependencies = [
+    # solver (read-only, hash-pinned; see solver/SHA256SUMS)
+    "numpy>=2.5,<3",
+    "scipy>=1.18,<2",
+    "openpyxl>=3.1.5,<4",
+    "pyxlsb>=1.0.10,<2",
+    # tool layer and agent
+    "claude-agent-sdk>=0.2.189,<0.3",
+    "pydantic>=2.14,<3",
+    # api and worker
+    "fastapi>=0.165,<1",
+    "uvicorn>=0.55,<1",
+    "sqlalchemy>=2.1,<3",
+    "alembic>=1.20,<2",
+    "python-multipart>=0.0.34,<1",
+    "httpx>=0.29,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.2,<10",
+    "pytest-cov>=7.1,<8",
+    "ruff>=0.17,<1",
+    "mypy>=2.4,<3",
+]
+
+[tool.ruff]
+line-length = 260                       # existing code keeps long tool descriptions and prompts on one line
+target-version = "py312"
+extend-exclude = ["solver", "scratch", "baseline", "web", ".venv", "fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "S", "T20", "BLE", "RUF"]
+ignore = [
+    "S101",      # assert is how the tests check things
+    "RUF001", "RUF002", "RUF003",   # the product writes plain-language text with arrows and dashes on purpose
+    "E701", "E702", "E741",         # compact one-line statements used throughout the tool layer
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "T20", "B011", "BLE", "F811", "RUF059"]
+"evals/**" = ["S", "T20", "BLE"]
+"scripts/**" = ["S", "T20"]
+"worker/**" = ["T20"]
+"api/app/routers/**" = ["B008"]               # FastAPI Depends(...) in a default argument is the framework pattern
+"api/app/core/**" = ["B008"]
+"moz_planner/agent/session.py" = ["T201"]      # the terminal approval prints the request on purpose
+"moz_planner/agent/prompt.py" = ["E501"]       # the system prompt is prose
+"moz_planner/agent/tools_sdk.py" = ["E501"]    # tool descriptions are prose the model reads
+"moz_planner/agent/chat.py" = ["T20", "E501"]
+"moz_planner/cli.py" = ["T20", "E501"]
+"evals/cases.py" = ["S", "T20", "BLE", "E501"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["moz_planner", "api/app", "worker"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = false
+explicit_package_bases = true
+mypy_path = "api"
+
+[tool.coverage.run]
+branch = true
+source = ["moz_planner", "api/app", "worker"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true

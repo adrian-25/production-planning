@@ -1,0 +1,29 @@
+# API and worker image (Python 3.12, the version the standard names). Build context is the project root.
+# The solver is copied unmodified; the app refuses to run it if its hash differs from solver/SHA256SUMS.
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+
+COPY requirements.lock ./
+RUN pip install --no-cache-dir -r requirements.lock
+
+COPY pyproject.toml ./
+COPY api ./api
+COPY moz_planner ./moz_planner
+COPY worker ./worker
+COPY solver ./solver
+COPY config ./config
+COPY fixtures ./fixtures
+COPY .claude/skills ./.claude/skills
+
+# runs/ holds the database, inputs, outputs and the audit log: a volume, owned by the app user.
+RUN useradd --create-home --uid 10001 app && mkdir -p /app/runs && chown -R app:app /app/runs
+USER app
+VOLUME /app/runs
+EXPOSE 8000
+
+HEALTHCHECK --interval=15s --timeout=5s --start-period=30s --retries=5 \
+  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4).status == 200 else 1)"
+
+CMD ["python", "-m", "uvicorn", "app.main:app", "--app-dir", "api", "--host", "0.0.0.0", "--port", "8000"]

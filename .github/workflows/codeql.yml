@@ -1,0 +1,24 @@
+# NOT RUN YET (see ci.yml). CodeQL for the Python API and the TypeScript web app; findings on auth, injection and path handling block a merge.
+name: codeql
+on:
+  pull_request:
+  push:
+    branches: [DEV, UAT, main]
+  schedule:
+    - cron: "17 3 * * 1"
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      contents: read
+    strategy:
+      matrix:
+        language: [python, javascript-typescript]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+      - uses: github/codeql-action/analyze@v3

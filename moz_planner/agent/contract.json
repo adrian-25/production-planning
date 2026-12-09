@@ -1,0 +1,46 @@
+{
+  "name": "moz-planner-assistant",
+  "version": "1.0.0",
+  "owner": "NOT YET NAMED: Punyadeep to name the owner (OPEN_ITEMS.md)",
+  "description": "Answers questions about a MOZ/RSA solver run from its output sheets and prepares what-ifs as change sets on a versioned copy of the input. Never edits an output, never does arithmetic, never changes the solver.",
+  "tools": {
+    "session_state": {"write": false, "permission": "read"},
+    "inspect_input": {"write": false, "permission": "read"},
+    "validate_input": {"write": false, "permission": "read"},
+    "query_input": {"write": false, "permission": "read"},
+    "query_output": {"write": false, "permission": "read"},
+    "compare_runs": {"write": false, "permission": "read"},
+    "navigate_ui": {"write": false, "permission": "read"},
+    "export_table": {"write": false, "permission": "read"},
+    "export_comparison": {"write": false, "permission": "read"},
+    "propose_changes": {"write": false, "permission": "propose_changes", "note": "Writes only a pending proposal file; no input cell and no number moves until apply_changes."},
+    "apply_changes": {"write": true, "permission": "apply_changes"},
+    "run_solver": {"write": true, "permission": "run_solver"},
+    "build_input": {"write": true, "permission": "run_solver"}
+  },
+  "approval": {
+    "required_for": ["apply_changes", "run_solver", "build_input"],
+    "approver_differs_from_requester": true,
+    "one_shot_token": true
+  },
+  "limits": {
+    "max_turns": 40,
+    "repeat_call_limit": 3,
+    "max_message_chars": 4000,
+    "approval_timeout": "config/policy.json approval_timeout_s"
+  },
+  "memory": {
+    "conversation_state": "in the assistant process; lost on restart",
+    "long_term_memory": false,
+    "rag": {"retrieve": false, "capture": false},
+    "personal_data_stored": "none beyond the signed-in username in the audit log"
+  },
+  "observability": {
+    "trace_fields": ["run_id", "event", "actor", "tool", "status", "code", "duration_ms"],
+    "never_recorded": ["the user's question text", "tokens", "passwords"],
+    "sink": "append-only hash-chained audit log (runs/audit.jsonl); no Application Insights yet"
+  },
+  "output": {
+    "rule": "The model narrates; every number comes from a tool result. The app adds the mandatory material banner itself when material data was used."
+  }
+}

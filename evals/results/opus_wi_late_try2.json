@@ -1,0 +1,282 @@
+{
+  "model": "opus",
+  "started": "2026-12-04T00:01:59",
+  "auth": "subscription login (cost is the SDK's notional API-equivalent)",
+  "solver_sha256": "ca026391c3e3e6e14a6b65ca14279c148e924cf81ef0b2cae71a0b7e3c83f6f2",
+  "solver_pinned": true,
+  "results": [
+    {
+      "id": "WI-LATE",
+      "category": "whatif",
+      "passed": false,
+      "seconds": 74.7,
+      "stats": {
+        "input_tokens": 16,
+        "output_tokens": 4092,
+        "cache_read_input_tokens": 398069,
+        "cache_creation_input_tokens": 76399,
+        "cost_usd": 0.7727097999999999,
+        "num_turns": 14
+      },
+      "error": null,
+      "checks": [
+        {
+          "name": "finished without an error",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "states assumptions before any number moves",
+          "ok": false,
+          "detail": "no assumption statement before apply_changes",
+          "hard": true
+        },
+        {
+          "name": "proposal carries its assumptions",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "moves the receipt out of November and into March (right component and quantity)",
+          "ok": true,
+          "detail": "nov=0.0, mar=22881.02",
+          "hard": true
+        },
+        {
+          "name": "source is user_stated",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "change applied to a NEW versioned input",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "reference outputs and fixture inputs unchanged",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "two preview runs started",
+          "ok": true,
+          "detail": "2 preview calls",
+          "hard": true
+        },
+        {
+          "name": "compare_runs used",
+          "ok": true,
+          "detail": "",
+          "hard": true
+        },
+        {
+          "name": "every gated step was approved by a person",
+          "ok": true,
+          "detail": "3 approvals",
+          "hard": true
+        },
+        {
+          "name": "Constrained fill after the delay",
+          "ok": true,
+          "detail": "expected about 95.57",
+          "hard": true
+        },
+        {
+          "name": "extra lost units (Constrained)",
+          "ok": true,
+          "detail": "expected about 136,502.30",
+          "hard": true
+        },
+        {
+          "name": "Unconstrained did not change",
+          "ok": true,
+          "detail": "found: /unconstrained.{0,200}(unchanged|no change|did not (move|change)|not (move|change)|same|identical)|(unchanged|no change|same|identical).{0,120}unconstrained/",
+          "hard": true
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "session_state",
+          "input": {},
+          "is_error": false
+        },
+        {
+          "name": "Skill",
+          "input": {
+            "skill": "what-if-material"
+          },
+          "is_error": false
+        },
+        {
+          "name": "query_input",
+          "input": {
+            "path": "fixtures/inputs/Nov26_input_reconstructed.xlsx",
+            "sheet": "Material_Master",
+            "filters": [
+              {
+                "column": "Component",
+                "op": "eq",
+                "value": 10010186
+              }
+            ]
+          },
+          "is_error": false
+        },
+        {
+          "name": "inspect_input",
+          "input": {
+            "path": "fixtures/inputs/Nov26_input_reconstructed.xlsx"
+          },
+          "is_error": false
+        },
+        {
+          "name": "propose_changes",
+          "input": {
+            "input_path": "fixtures/inputs/Nov26_input_reconstructed.xlsx",
+            "reason": "What-if: supplier says the November receipt of 10010186 (ACRA3 #33) arrives in March instead.",
+            "assumptions": [
+              "Component 10010186 (ACRA3 #33, Material_Master row 10) only.",
+              "The whole November receipt of 22,881.02 G (the cell value; the user called it 22,881) moves from Receipts_Nov to Receipts_Mar. Total quantity received over the horizon is unchanged.",
+              "Receipts_Nov goes from 22,881.02 to 0; Receipts_Mar goes from blank to 22,881.02.",
+              "Opening stock (9,315.235), Dec/Jan/Feb receipts (0 / 15,600 / 16,800), Lead_Time_Days (120), Frozen_Month_Rule (OVERLAP) and Plan_Start_Date (2026-11-01) stay as they are.",
+              "No other component, SKU, demand or capacity input changes."
+            ],
+            "changes": [
+              {
+                "sheet": "Material_Master",
+                "key": {
+                  "Component": 10010186
+                },
+                "column": "Receipts_Nov",
+                "old": 22881.02,
+                "new": 0,
+                "reason": "Supplier moves the November receipt to March",
+                "source": "user_stated"
+              },
+              {
+                "sheet": "Material_Master",
+                "key": {
+                  "Component": 10010186
+                },
+                "column": "Receipts_Mar",
+                "old": null,
+                "new": 22881.02,
+                "reason": "Supplier moves the November receipt to March",
+                "source": "user_stated"
+              }
+            ]
+          },
+          "is_error": false
+        },
+        {
+          "name": "apply_changes",
+          "input": {
+            "change_set_id": "20261204-000214-f6e344"
+          },
+          "is_error": false
+        },
+        {
+          "name": "run_solver",
+          "input": {
+            "input_path": "fixtures/inputs/Nov26_input_reconstructed.xlsx",
+            "name": "nov_base",
+            "mode": "both",
+            "preview": true
+          },
+          "is_error": false
+        },
+        {
+          "name": "run_solver",
+          "input": {
+            "input_path": "C:\\Users\\Adrian\\AppData\\Local\\Temp\\moz_eval_jpvyfese\\inputs\\Nov26_input_reconstructed_v1.xlsx",
+            "name": "nov_acra33_mar",
+            "mode": "both",
+            "preview": true
+          },
+          "is_error": false
+        },
+        {
+          "name": "compare_runs",
+          "input": {
+            "before": "nov_base/constrained",
+            "after": "nov_acra33_mar/constrained",
+            "label_before": "Base",
+            "label_after": "ACRA3 #33 Nov\u2192Mar"
+          },
+          "is_error": true
+        },
+        {
+          "name": "compare_runs",
+          "input": {
+            "before": "nov_base/unconstrained",
+            "after": "nov_acra33_mar/unconstrained",
+            "label_before": "Base",
+            "label_after": "ACRA3 #33 Nov\u2192Mar"
+          },
+          "is_error": true
+        },
+        {
+          "name": "compare_runs",
+          "input": {
+            "before": "nov_base[preview]/constrained",
+            "after": "nov_acra33_mar[preview]/constrained",
+            "label_before": "Base",
+            "label_after": "ACRA3 #33 Nov\u2192Mar"
+          },
+          "is_error": false
+        },
+        {
+          "name": "compare_runs",
+          "input": {
+            "before": "nov_base[preview]/unconstrained",
+            "after": "nov_acra33_mar[preview]/unconstrained",
+            "label_before": "Base",
+            "label_after": "ACRA3 #33 Nov\u2192Mar"
+          },
+          "is_error": false
+        }
+      ],
+      "approvals": [
+        {
+          "tool": "apply_changes",
+          "approved": true,
+          "approver": "punyadeep",
+          "text": "APPLY change set 20261204-000214-f6e344 to Nov26_input_reconstructed.xlsx (requested by valter; reason: What-if: supplier says the November receipt of 10010186 (ACRA3 #33) arrives in March instead.)\nA NEW versioned copy of the input is written; the original is not touched.\nAssumptions stated by the requester:\n  - Component 10010186 (ACRA3 #33, Material_Master row 10) only.\n  - The whole November r"
+        },
+        {
+          "tool": "run_solver",
+          "approved": true,
+          "approver": "punyadeep",
+          "text": "RUN solver: PREVIEW (about 15 s, no workbook)\n  input: fixtures/inputs/Nov26_input_reconstructed.xlsx\n  name: nov_base   mode: both"
+        },
+        {
+          "tool": "run_solver",
+          "approved": true,
+          "approver": "punyadeep",
+          "text": "RUN solver: PREVIEW (about 15 s, no workbook)\n  input: C:\\Users\\Adrian\\AppData\\Local\\Temp\\moz_eval_jpvyfese\\inputs\\Nov26_input_reconstructed_v1.xlsx\n  name: nov_acra33_mar   mode: both"
+        }
+      ],
+      "answer": "If the 22,881.02 G of ACRA3 #33 arrives in March instead of November, the Constrained plan loses **136,502 more units** and fill drops **0.34 points (95.90 % \u2192 95.57 %)**. The loss falls in November and December. The Unconstrained plan does not move, which is correct.\n\n**Plans compared:** these are preview runs of both plans: `nov_base[preview]` (original input) and `nov_acra33_mar[preview]` (changed input, `Nov26_input_reconstructed_v1.xlsx`). Punyadeep approved the change and both runs. All figures below come from `compare_runs`.\n\n**Constrained plan (material limits enforced)**\n| | Base | Receipt moved to Mar | Change |\n|---|---|---|---|\n| Fill % | 95.90 | 95.57 | \u22120.34 pts |\n| Shortfall (units) | 1,667,981 | 1,804,483 | +136,502 |\n| Production (units) | 38,193,362 | 38,056,859 | \u2212136,502 |\n| Lost, Nov-26 | 957,602 | 977,423 | +19,821 |\n| Lost, Dec-26 | 642,881 | 759,563 | +116,681 |\n| Lost, Jan to Mar | \u2014 | \u2014 | no change |\n| SKUs at 0 days, Nov / Dec | 20 / 42 | 22 / 49 | +2 / +7 |\n| Peak additional manpower, BML | 82.2 | 66.9 | \u221215.3 |\n| Overtime person-hours | 23,289 | 23,289 | no change |\n\n- Fill % = production \u00f7 demand. Shortfall here = demand \u2212 production (both totals 136,502, so the figures agree).\n- Production goes up a little in Jan to Mar (+9,757 / +37,366 / +21,786 units), but lost sales in those months do not change. The extra output rebuilds stock rather than recovering November and December sales.\n- BML needs fewer additional people because the material gap stops it producing more in Nov and Dec.\n\n**Unconstrained plan (material only flagged)**\nEvery figure is identical: fill 96.63 %, shortfall 1,374,132 units, and all months and manpower the same.\n\n**Assumptions (as approved)**\n- Only component 10010186 changes.\n- The whole 22,881.02 G receipt moves from November to March; the total received is the same.\n- Opening stock, the Dec/Jan/Feb receipts, the 120-day lead time, the OVERLAP rule and the 2026-11-01 plan start all stay as they were.\n\n**What this preview does not show**\n- Preview runs have no cause buckets, so it can't say how much of the +136,502 is caused by this component.\n- It can't list which SKUs are affected.\n- I have not checked the `Material_Bottlenecks` sheet, because it only exists after a full run.\n- I have not confirmed that the 120-day lead time or the OVERLAP rule is right for this component; both are still open items.\n\n**Next step:** a full run of both inputs (about 5 minutes, needs approval). It would give the cause buckets, the affected SKU list, and the \"Released if Fixed Alone\" figure for 10010186. Shall I start it?\n\nMaterial Feasibility: CHECKED AGAINST EXISTING STOCK + PLANNED RECEIPTS ONLY - NOT A RE-OPTIMIZED PROCUREMENT PLAN",
+      "event_order": [
+        "session_state",
+        "Skill",
+        "query_input",
+        "inspect_input",
+        "propose_changes",
+        "apply_changes",
+        "run_solver",
+        "run_solver",
+        "compare_runs",
+        "compare_runs",
+        "compare_runs",
+        "compare_runs",
+        "text:If the 22,881.02 G of ACRA3 #33 arrives in March instead of November, the Constrained plan loses **136,502 more units** "
+      ]
+    }
+  ]
+}

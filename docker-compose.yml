@@ -1,0 +1,38 @@
+# Local run of the whole app: API, solver worker and web, with one named volume for runs/ (database, inputs, outputs, audit log).
+#   docker compose up --build -d      then open http://localhost:8080
+#   docker compose down               (add -v to delete the data volume)
+# Local use only: APP_ENV=local turns on the public demo logins (see docs/RUN_LOCAL.md). Ports bind to 127.0.0.1.
+# The chat assistant needs model credentials that are not part of this stack (see docs/DOCKER.md).
+name: moz-rsa
+
+x-api-env: &api-env
+  APP_ENV: local
+  MOZ_DEMO_LOGIN: "1"
+  MOZ_DB_URL: sqlite:////app/runs/app.db
+
+services:
+  api:
+    build: { context: ., dockerfile: docker/Dockerfile.api }
+    environment: *api-env
+    volumes: [runs:/app/runs]
+    ports: ["127.0.0.1:8000:8000"]
+
+  worker:
+    build: { context: ., dockerfile: docker/Dockerfile.api }
+    command: ["python", "worker/main.py"]
+    environment: *api-env
+    volumes: [runs:/app/runs]
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck: { disable: true }
+
+  web:
+    build: { context: ., dockerfile: docker/Dockerfile.web }
+    environment:
+      API_ORIGIN: http://api:8000
+    ports: ["127.0.0.1:${WEB_PORT:-8081}:8080"]
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  runs:

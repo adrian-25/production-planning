@@ -1,0 +1,128 @@
+/*
+ * THE theme file (CSS side). Godrej black and white. Every colour, font and spacing value used anywhere else
+ * comes from these custom properties. Token values are mirrored in theme.ts (a test keeps the two in step).
+ * Accent colours exist only for status badges and always travel with a text label.
+ */
+:root {
+  --color-primary: #141414;
+  --color-secondary: #717171;
+  --color-tertiary: #424242;
+  --color-grey-1: #a0a0a0;
+  --color-grey-2: #cfcfcf;
+  --color-grey-3: #e6e6e6;
+  --color-white: #ffffff;
+
+  --status-success-bg: #e3f1e6;
+  --status-success-fg: #14532d;
+  --status-warning-bg: #fdf0d0;
+  --status-warning-fg: #6b4400;
+  --status-danger-bg: #fbe3e1;
+  --status-danger-fg: #8a1c14;
+
+  --overlay: rgba(20, 20, 20, 0.6);
+  --shadow: 0 2px 8px rgba(20, 20, 20, 0.4);
+
+  --font-title: "Gi Sans Display SemiBold", sans-serif;
+  --font-body: "Gi Sans Text", sans-serif;
+  --font-mono: Consolas, "Courier New", monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius: 4px;
+  /* assistant panel and orb: extend the tokens above, no new colours */
+  --assistant-width: 380px;
+  --assistant-width-wide: 640px;
+  --radius-bubble: 18px;
+  --radius-pill: 999px;
+  --shadow-panel: -8px 0 24px rgba(20, 20, 20, 0.08);
+  --shadow-launcher: 0 6px 18px rgba(20, 20, 20, 0.28);
+  /* Glow behind the assistant: neutral white-grey on the Godrej black and white site.
+     Alternative, the teal-green of the design reference, only after brand approval: --assistant-glow: #3fe0c5; */
+  --assistant-glow: #e6e6e6;
+  --aurora-strong: color-mix(in srgb, var(--assistant-glow) 36%, transparent);
+  --aurora-faint: color-mix(in srgb, var(--assistant-glow) 12%, transparent);
+  --aurora-drift: 28s;
+  --glass-fill: rgba(255, 255, 255, 0.08);
+  --glass-fill-assistant: rgba(255, 255, 255, 0.06);
+  --glass-fill-user: rgba(255, 255, 255, 0.16);
+  --glass-fill-hover: rgba(255, 255, 255, 0.14);
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --glass-blur: 12px;
+  --orb-line: var(--color-white);
+  --orb-line-dim: var(--color-grey-1);
+  --orb-line-still: var(--color-secondary);
+  --orb-glow: rgba(255, 255, 255, 0.35);
+  --orb-drift: 36s;
+  --orb-swirl: 7s;
+  --orb-pulse: 2.4s;
+  --orb-tilt: 9s;
+  --motion-bubble: 0.22s;
+  --focus-ring-on-dark: 3px solid var(--color-white);
+  --focus-ring: 3px solid var(--color-primary);
+  --focus-ring-offset: 2px;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--color-primary);
+  background: var(--color-white);
+  text-align: left;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  margin: 0 0 var(--space-3);
+  text-align: left;
+}
+
+strong, b, th, legend {
+  font-family: var(--font-title);
+  font-weight: 400;
+}
+
+button, input, select, textarea {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+code, pre {
+  font-family: var(--font-mono);
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

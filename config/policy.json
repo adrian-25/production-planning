@@ -1,0 +1,4 @@
+{
+  "allow_self_approval": false,
+  "approval_timeout_s": 900
+}

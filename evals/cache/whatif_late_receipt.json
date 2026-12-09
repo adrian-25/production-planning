@@ -1,0 +1,16 @@
+{
+  "solver_sha256": "ca026391c3e3e6e14a6b65ca14279c148e924cf81ef0b2cae71a0b7e3c83f6f2",
+  "input_sha256": "7661c2f802a85f77c5c6ca290abfd370476bcf1b259fa4936dbe9d5b039b2ebd",
+  "constrained": {
+    "fill_before": 95.90404556523787,
+    "fill_after": 95.5688456135803,
+    "lost_before": 1667981.105219299,
+    "lost_after": 1804483.4015070999
+  },
+  "unconstrained": {
+    "fill_before": 96.62563102888461,
+    "fill_after": 96.62563102888461,
+    "lost_before": 1374132.3971016356,
+    "lost_after": 1374132.3971016356
+  }
+}
